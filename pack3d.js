@@ -93,25 +93,25 @@ function initTabletStrip3D() {
     g.fillStyle = TEAL;
     g.fillRect(0, 0, W, 140);
     logo(g, 40, 22, 96, '#fff', CORAL);
-    tx(g, 'Paracetamol Tablets IP 500 mg', 1450, 92, 56, '#fff', 700, 'center');
+    tx(g, 'Paracetamol Tablets 500 mg', 1450, 92, 56, '#fff', 700, 'center');
     tx(g, '10 tablets', 2520, 90, 44, SAND, 700, 'right');
     g.fillStyle = SAND;
     g.fillRect(0, 140, W, 120);
     icon(g, 'thermo', 50, 150, 100, TEAL, 7);
-    tx(g, 'For fever and pain', 190, 222, 64, TEAL, 700, 'left');
-    tx(g, 'Same medicine as the branded one  ·  Every batch is tested in certified labs', 2520, 215, 38, TEAL, 700, 'right');
+    tx(g, 'Label example', 190, 222, 64, TEAL, 700, 'left');
+    tx(g, 'FICTIONAL SPECIMEN  ·  NOT FOR USE', 2520, 215, 38, TEAL, 700, 'right');
     g.fillStyle = TEAL;
     g.fillRect(0, 260, 360, 900);
-    [['BATCH', 'EQ-0426-A1', 320], ['MFG', '04/2026', 440]].forEach(([l, v, y]) => {
+    [['BATCH', 'DEMO', 320], ['MFG', 'N/A', 440]].forEach(([l, v, y]) => {
       tx(g, l, 40, y, 28, SAND, 700);
       tx(g, v, 40, y + 48, 40, '#fff', 700, 'left');
     });
     rr(g, 24, 530, 312, 190, 24, CORAL);
     tx(g, 'EXP', 48, 582, 32, '#fff', 700, 'left');
-    tx(g, '03/2028', 180, 680, 58, '#fff', 700, 'center');
+    tx(g, 'N/A', 180, 680, 58, '#fff', 700, 'center');
     tx(g, 'MRP', 40, 790, 28, SAND, 700);
-    tx(g, '₹ 14.00', 40, 838, 40, '#fff', 700, 'left');
-    tx(g, 'Verified Batch Record', 40, 1130, 24, SAND, 400);
+    tx(g, 'N/A', 40, 838, 40, '#fff', 700, 'left');
+    tx(g, 'Demo only — no record', 40, 1130, 24, SAND, 400);
     CX.forEach(x => {
       tx(g, 'Paracetamol', x, 704, 40, TEAL, 700, 'center');
       tx(g, '500 mg', x, 750, 36, INK, 700, 'center');
@@ -234,7 +234,7 @@ function initTabletStrip3D() {
     foil: { ry: 0, rx: 0, z: 7.6, ty: 0, x: 0, t: 'Foil side: product name on every tablet, doctor strip, and the batch, MFG, EXP, MRP panel.' },
     blister: { ry: Math.PI, rx: 0, z: 7.6, ty: 0, x: 0, t: 'Blister side: tablets visible in clear protective cells. Dotted lines show tear perforations.' },
     angle: { ry: Math.PI - .9, rx: .25, z: 6.4, ty: 0, x: 0, t: 'Angle view: the raised blister cells and the tablets sitting securely inside.' },
-    batch: { ry: 0, rx: 0, z: 3.8, ty: 0, x: -2.2, t: 'Batch number, manufacturing date, expiry (EXP) and verified MRP panel.' }
+    batch: { ry: 0, rx: 0, z: 3.8, ty: 0, x: -2.2, t: 'Batch number, manufacturing date, expiry (EXP) and example price panel.' }
   };
 
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -328,6 +328,7 @@ function initTabletStrip3D() {
   let last = 0;
   function loop(now) {
     requestAnimationFrame(loop);
+    if (document.hidden || !wrap.offsetWidth) return;
     const dt = Math.min(.05, Math.max(0, (now - last) / 1000) || 0);
     last = now;
     if (!drag) {
@@ -359,6 +360,7 @@ function initTabletStrip3D() {
   rs();
   go('foil');
   requestAnimationFrame(loop);
+    if (document.hidden || !wrap.offsetWidth) return;
 }
 
 // -------------------------------------------------------------
@@ -445,31 +447,31 @@ function initSyrupBottle3D() {
     g.fillStyle = TEAL;
     g.fillRect(0, 0, 1500, 170);
     logo(g, 70, 28, 112, '#fff', CORAL);
-    tx(g, 'Equal medicine. Clear proof.', 1430, 105, 42, SAND, 700, 'right');
+    tx(g, 'FICTIONAL SPECIMEN', 1430, 105, 42, SAND, 700, 'right');
     tx(g, 'Paracetamol', 70, 350, 130, INK, 700, 'left');
-    tx(g, 'Oral Suspension IP  ·  250 mg per 5 ml', 74, 425, 50, TEAL, 700);
+    tx(g, 'Oral Suspension  ·  250 mg per 5 ml', 74, 425, 50, TEAL, 700);
     rr(g, 70, 455, 780, 115, 26, SAND);
     icon(g, 'thermo', 95, 462, 100, TEAL);
-    tx(g, 'For fever and pain', 225, 538, 62, TEAL, 700, 'left');
+    tx(g, 'Label example', 225, 538, 62, TEAL, 700, 'left');
     rr(g, 1130, 215, 300, 150, 26, null, TEAL, 6);
     tx(g, '60 ml', 1280, 305, 64, TEAL, 700, 'center');
     tx(g, 'Net contents', 1280, 345, 30, INK, 400, 'center');
     tick(g, 70, 610, 60);
     icon(g, 'capsule', 72, 612, 56, '#fff', 9);
-    tx(g, 'Same medicine as the branded one', 150, 658, 40, INK, 700);
+    tx(g, 'Illustrative packaging only', 150, 658, 40, INK, 700);
     tick(g, 70, 695, 60);
     icon(g, 'check', 72, 697, 56, '#fff', 9);
-    tx(g, 'Every batch is tested in a certified lab', 150, 743, 40, INK, 700);
+    tx(g, 'No verified batch records', 150, 743, 40, INK, 700);
     icon(g, 'cup', 68, 775, 70, TEAL, 6);
-    tx(g, "Use the measuring cup. Dose: as doctor says.", 150, 825, 38, INK, 700);
+    tx(g, "Not a real product. Do not use.", 150, 825, 38, INK, 700);
     rr(g, 1090, 600, 340, 230, 28, TEAL);
     icon(g, 'speaker', 1140, 618, 120, '#fff', 6);
-    tx(g, 'Hear it', 1260, 770, 56, '#fff', 700, 'center');
-    tx(g, 'Scan pack or call free', 1260, 808, 28, SAND, 400, 'center');
+    tx(g, 'Demo', 1260, 770, 56, '#fff', 700, 'center');
+    tx(g, 'No live service', 1260, 808, 28, SAND, 400, 'center');
     g.fillStyle = CORAL;
     g.fillRect(0, 870, 1500, 154);
     icon(g, 'doctor', 70, 890, 115, '#fff', 7);
-    tx(g, 'Show this to your doctor', 230, 975, 74, '#fff', 700, 'left');
+    tx(g, 'Educational specimen', 230, 975, 74, '#fff', 700, 'left');
     return c;
   }
 
@@ -480,9 +482,9 @@ function initSyrupBottle3D() {
     g.fillStyle = TEAL;
     g.fillRect(0, 0, 1500, 100);
     logo(g, 50, 20, 60, '#fff', CORAL);
-    tx(g, 'Read before use', 1450, 68, 44, SAND, 700, 'right');
-    tx(g, 'HOW TO USE', 50, 170, 40, CORAL, 700, 'left');
-    [['1', 'Shake the bottle well.'], ['2', 'Pour into the cup.'], ['3', 'Dose: as your doctor says.'], ['4', 'Close the cap tightly.']].forEach((r, i) => {
+    tx(g, 'NOT FOR USE', 1450, 68, 44, SAND, 700, 'right');
+    tx(g, 'LABEL FIELDS', 50, 170, 40, CORAL, 700, 'left');
+    [['1', 'Product form'], ['2', 'Pack quantity'], ['3', 'Strength field'], ['4', 'Release field']].forEach((r, i) => {
       const y = 215 + i * 130;
       g.fillStyle = TEAL;
       g.beginPath();
@@ -496,57 +498,41 @@ function initSyrupBottle3D() {
       tx(g, b.trim(), 150, y + 78, 38, INK, 700);
     });
     tx(g, 'EACH 5 ml CONTAINS', 520, 170, 40, CORAL, 700, 'left');
-    tx(g, 'Paracetamol IP 250 mg', 520, 225, 44, INK, 700);
+    tx(g, 'Paracetamol 250 mg', 520, 225, 44, INK, 700);
     rr(g, 520, 260, 460, 2, 0, TEAL);
-    tx(g, 'Store below 25°C, away from', 520, 325, 34, INK);
-    tx(g, 'sunlight and moisture.', 520, 368, 34, INK);
+    tx(g, 'Storage information', 520, 325, 34, INK);
+    tx(g, 'not verified.', 520, 368, 34, INK);
     rr(g, 520, 410, 460, 190, 22, SAND);
     tx(g, 'Keep out of reach', 545, 470, 40, INK, 700);
     tx(g, 'of children.', 545, 515, 40, INK, 700);
     tx(g, 'बच्चों की पहुँच से दूर रखें', 545, 575, 40, TEAL, 700, 'left');
-    tx(g, 'Do not give more than your', 520, 665, 34, INK);
-    tx(g, 'doctor says. If symptoms', 520, 708, 34, INK);
-    tx(g, 'continue, see your doctor.', 520, 751, 34, INK);
+    tx(g, 'This is a specimen.', 520, 665, 34, INK);
+    tx(g, 'No clinical or product', 520, 708, 34, INK);
+    tx(g, 'verification is implied.', 520, 751, 34, INK);
     icon(g, 'doctor', 520, 780, 100, TEAL, 7);
     tx(g, 'Doctor first.', 640, 850, 48, TEAL, 700, 'left');
     rr(g, 1020, 140, 430, 430, 22, '#fff', INK, 6);
-    [['BATCH', 'EQ-0426-A1'], ['MFG', '04/2026'], ['MRP', '₹ 38.00']].forEach((r, i) => {
+    [['BATCH', 'DEMO'], ['MFG', 'N/A'], ['MRP', 'N/A']].forEach((r, i) => {
       tx(g, r[0], 1045, 195 + i * 70, 30, TEAL, 700);
       tx(g, r[1], 1190, 195 + i * 70, 38, INK, 700);
     });
     rr(g, 1040, 385, 390, 160, 18, CORAL);
     tx(g, 'EXP', 1065, 430, 34, '#fff', 700, 'left');
-    tx(g, 'Use before this date', 1415, 430, 26, '#fff', 400, 'right');
-    tx(g, '03/2028', 1235, 515, 76, '#fff', 700, 'center');
+    tx(g, 'Example field', 1415, 430, 26, '#fff', 400, 'right');
+    tx(g, 'N/A', 1235, 515, 76, '#fff', 700, 'center');
     const q = 21, qs = 9, qx = 1030, qy = 600;
     g.fillStyle = INK;
-    for (let i = 0; i < q; i++) {
-      for (let j = 0; j < q; j++) {
-        const f = (i < 7 && j < 7) || (i > 13 && j < 7) || (i < 7 && j > 13);
-        if (f) {
-          const e = Math.max(Math.abs(i % 14 - 3), Math.abs(j % 14 - 3));
-          if (e == 3 || e <= 1) g.fillRect(qx + i * qs, qy + j * qs, qs, qs);
-        } else if (rnd() > .55) {
-          g.fillRect(qx + i * qs, qy + j * qs, qs, qs);
-        }
-      }
-    }
-    tx(g, 'Scan to verify', 1240, 640, 30, TEAL, 700);
-    tx(g, 'this pack.', 1240, 678, 30, TEAL, 700);
-    tx(g, 'Free helpline:', 1240, 730, 26, INK, 400);
-    tx(g, '1800-266-EQUA', 1240, 764, 28, INK, 700);
-    tx(g, 'Press 1', 1240, 798, 26, INK, 400);
-    let x = 1030;
-    g.fillStyle = INK;
-    while (x < 1250) {
-      const w = 2 + Math.floor(rnd() * 5);
-      g.fillRect(x, 830, w, 70);
-      x += w + 2 + Math.floor(rnd() * 4);
-    }
+    rr(g, qx, qy, q*qs, q*qs, 8, null, INK, 3);
+    tx(g, 'DEMO', qx+q*qs/2, qy+q*qs/2, 32, INK, 700, 'center');
+    tx(g, 'Illustrative code', 1240, 640, 30, TEAL, 700);
+    tx(g, 'Not scannable', 1240, 678, 30, TEAL, 700);
+    tx(g, 'No helpline', 1240, 730, 26, INK, 400);
+    tx(g, 'Demo only', 1240, 764, 28, INK, 700);
+    tx(g, '', 1240, 798, 26, INK, 400);
     g.fillStyle = TEAL;
     g.fillRect(0, 925, 1500, 99);
-    tx(g, 'Mfd. by: Licensed WHO-GMP Plant 04, Baddi   Mfg. Lic. No.: G/25/1842', 50, 968, 30, '#fff', 700);
-    tx(g, 'Marketed by EQUA   ·   Equal medicine, explained', 50, 1005, 26, SAND);
+    tx(g, 'Manufacturer and licence: not available', 50, 968, 30, '#fff', 700);
+    tx(g, 'EQUA student project   ·   NOT FOR USE', 50, 1005, 26, SAND);
     return c;
   }
 
@@ -753,6 +739,7 @@ function initSyrupBottle3D() {
 
   function loop() {
     requestAnimationFrame(loop);
+    if (document.hidden || !wrap.offsetWidth) return;
     if (spin && !drag) { tr += .01; }
     ry += (tr - ry) * .1;
     z += (tz - z) * .1;
@@ -785,30 +772,30 @@ window.switch3DModel = function(modelType) {
   const stageBottle = document.getElementById('stageBottle');
 
   if (modelType === 'strip') {
-    tabStrip.classList.add('bg-[#0A4A48]', 'text-white');
-    tabStrip.classList.remove('bg-white', 'text-[#2B3D3B]');
-    tabBottle.classList.remove('bg-[#0A4A48]', 'text-white');
-    tabBottle.classList.add('bg-white', 'text-[#2B3D3B]');
+    tabStrip.classList.add('primary');
+    tabStrip.classList.remove('outline');
+    tabBottle.classList.remove('primary');
+    tabBottle.classList.add('outline');
 
     stageStrip.classList.remove('hidden');
     stageBottle.classList.add('hidden');
 
     if (!stripStarted) {
       stripStarted = true;
-      setTimeout(initTabletStrip3D, 50);
+      setTimeout(() => safeInit3D(initTabletStrip3D), 50);
     }
   } else {
-    tabBottle.classList.add('bg-[#0A4A48]', 'text-white');
-    tabBottle.classList.remove('bg-white', 'text-[#2B3D3B]');
-    tabStrip.classList.remove('bg-[#0A4A48]', 'text-white');
-    tabStrip.classList.add('bg-white', 'text-[#2B3D3B]');
+    tabBottle.classList.add('primary');
+    tabBottle.classList.remove('outline');
+    tabStrip.classList.remove('primary');
+    tabStrip.classList.add('outline');
 
     stageBottle.classList.remove('hidden');
     stageStrip.classList.add('hidden');
 
     if (!bottleStarted) {
       bottleStarted = true;
-      setTimeout(initSyrupBottle3D, 50);
+      setTimeout(() => safeInit3D(initSyrupBottle3D), 50);
     }
   }
 };
@@ -817,3 +804,8 @@ window.initBoth3D = function() {
   // Start with tablet strip by default
   window.switch3DModel('strip');
 };
+
+
+function safeInit3D(init) {
+  try { if (typeof THREE === 'undefined') throw new Error('3D library unavailable'); init(); } catch { document.getElementById('viewerFallback').hidden = false; }
+}

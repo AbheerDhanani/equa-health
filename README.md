@@ -1,99 +1,82 @@
-# 🌿 EQUA — Equal Medicine, Explained
+# EQUA — Medicine, explained
 
-> **"Clear Choice. Fair Price."**  
-> Making affordable medicines feel like an informed choice rather than a compromise.
+**A student-built educational prototype exploring medicine affordability, understandable comparison and pharmaceutical transparency.**
 
-![EQUA Brand Board](assets/brand-board.png)
+[Explore the GitHub Pages demo](https://abheerdhanani.github.io/equa-health/) · [Source code](https://github.com/AbheerDhanani/equa-health)
 
----
+> **Prototype, not a pharmacy or medical device.** All catalog records are illustrative, product labels and prices are fictional, and no clinical equivalence or product approval has been established. Do not use this project to select, purchase or change medication.
 
-## 📖 About EQUA
+## Why EQUA?
 
-People don’t doubt generics because they’ve seen proof against them. They doubt them because no one has shown them proof for them. In that silence, a low price reads as low quality, and many patients—and some doctors—don’t know how generics are approved, made, or tested.
+Medicine affordability is only part of the problem. Patients and caregivers also need to understand what information they are comparing, which evidence is actually available, and which questions to take to a healthcare professional.
 
-**EQUA’s role is to fill that silence through communication:**
-- Explaining in plain words what a generic is, how it is approved, made, and tested, and why it costs less.
-- It does not ask for blind trust—it provides people what they need to form confidence themselves.
-- It keeps the doctor firmly in the conversation.
+EQUA explores a transparent patient-facing interface, keeping professional review separate from price and product information. We are an independent student team interested in constructive product feedback and practical technical collaboration.
 
-### Tone and Voice
-- **Calm, patient, and plain-spoken**—like a pharmacist explaining things to an elderly parent without talking down.
-- **Regional-language first**, short sentences, no medical jargon.
-- **Never the words “cheap” or “compromise”**—we believe in *fair price*, not inferior quality.
+## What's implemented
 
----
+| Feature | Status |
+| --- | --- |
+| Search and category filter | Working static interface with 25 illustrative records |
+| Side-by-side cost display | Fictional examples with consistent pack counts; no live prices |
+| Interactive evidence card | Explains ingredient, strength, dosage form, route/release, licence and batch fields; unavailable evidence is explicitly marked |
+| 3D packaging | Interactive tablet strip and bottle specimens using Three.js; separate from selected record |
+| Doctor discussion slip | Printable example summary with questions and unknowns |
+| Language option | Draft Hindi toggle for key interface and educational copy; some technical details remain English |
+| Education and FAQ | General concepts with source links |
 
-## 🏛️ The Three Pillars of EQUA
+No login, backend, pharmacy purchase, prescription upload, live pharmaceutical database, callback or clinical validation is provided. The catalog retains illustrative ingredient and category examples, not a verified brand-to-product mapping.
 
-1. **Equality (Same Active Molecule)**:  
-   A molecule of Paracetamol, Atorvastatin, or Telmisartan has the exact same atomic bonds regardless of the brand name printed on the box. When patents expire, the formula belongs to public health.
-2. **Fairness (The Price Difference Explained Openly)**:  
-   The price difference is unbundled transparently: no 20-year-old expired patents, TV campaigns, or sales-rep gifts. Only honest manufacturing, strict quality checks, and fair pharmacy distribution.
-3. **Balance (Patient, Pharmacist, & Doctor in Harmony)**:  
-   Patient, pharmacist, and doctor each have a respected role. We empower patients with constructive questions to bring directly to their physician.
+## Potential next steps — not implemented
 
----
+- Deterministic comparison validation for ingredient, strength, route, dosage form and release characteristics.
+- Source-linked product evidence and batch documents supplied by authorized partners.
+- Structured doctor-discussion summaries integrated with existing professional workflows.
+- Accessibility and regional-language usability evaluation.
 
-## ✨ Features on the Webpage
+These are exploratory student research and collaboration opportunities. They require data provenance, professional review and validation before any clinical or production use.
 
-- **Interactive Molecular Pill Breakdown**: Side-by-side comparison of an originator brand tablet vs. EQUA Equal Generic with bioequivalence metrics.
-- **Interactive Bioequivalence Absorption Canvas**: Live pharmacokinetics graph illustrating blood concentration ($C_{\max}$, $\text{AUC}$) matching the originator inside the strict 80%–125% CDSCO & US-FDA regulatory envelope.
-- **The Honest Math & Household Savings Slider**: Interactive calculator showing where every ₹100 goes, plus 1-year and 5-year family savings.
-- **Searchable Medicine Index**: Search and filter chronic & everyday medications (Blood Pressure, Diabetes, Cholesterol, Acidity, Pain Relief) with transparent strip pricing.
-- **Doctor Discussion Slip Generator**: Patients can select medicines and generate a printable, respectful consultation card to bring to their clinic appointment.
-- **Regional Language Toggle**: English and Hindi (**हिन्दी**) language switchers to honor the regional-first principle.
-- **The Pharmacist’s Desk (FAQ)**: Plain-spoken answers to common doubts (color/shape differences, factory safety, chronic disease efficacy).
-- **No Login Required**: 100% accessible to every patient, family, and doctor.
+## Run locally
 
----
+No installation or build is required for the static UI.
 
-## 🚀 Live Demo & Deployment
-
-This project is built with zero-build pure web standards (HTML5, Tailwind CSS, vanilla JavaScript, SVG). It can be hosted immediately on **GitHub Pages** for free.
-
-### Running Locally
-To preview locally:
 ```bash
-# Python 3
-python3 -m http.server 8080
-
-# Or Node.js (npx)
-npx serve .
-```
-Then open [http://localhost:8080](http://localhost:8080) in your web browser.
-
----
-
-## 🌐 Deploying to GitHub Pages (Step-by-Step)
-
-1. **Push this repository to GitHub** (see instructions below).
-2. Go to your repository on GitHub.
-3. Click on **Settings** > **Pages** (under "Code and automation" in the left sidebar).
-4. Under **Build and deployment** > **Source**, choose **Deploy from a branch**.
-5. Select branch **`main`** and folder **`/ (root)`**, then click **Save**.
-6. Within ~60 seconds, your site will be live at:
-   ```
-   https://abheerdhanani.github.io/equa-health/
-   ```
-
----
-
-## 📁 Repository Structure
-
-```
-├── index.html            # Main semantic landing page
-├── styles.css            # Custom brand styles & print stylesheet
-├── app.js                # Search, calculator, bioequivalence chart, modal logic
-├── assets/
-│   ├── brand-board.png   # Official EQUA brand identity guidelines
-│   ├── logo.svg          # Primary vector logo (Teal + Coral/Aqua leaf)
-│   ├── logo-white.svg    # White vector logo for dark backgrounds
-│   └── logo-icon.svg     # Standalone Q-leaf app icon
-└── README.md             # Project documentation
+git clone https://github.com/AbheerDhanani/equa-health.git
+cd equa-health
+python -m http.server 8080
 ```
 
----
+Open <http://localhost:8080>. The 3D feature requires internet access to the pinned Three.js CDN and a WebGL-capable browser. The other interactions work independently of WebGL.
 
-## ⚖️ Legal & Medical Disclaimer
+## Project structure
 
-*EQUA is an educational and transparent pharmacy brand initiative. Information presented is for educational purposes. Always consult a certified medical practitioner or doctor before initiating, altering, or discontinuing any prescribed medication.*
+```text
+index.html    Responsive educational interface
+styles.css    Brand styles, accessibility and print styles
+app.js        Example data, search, evidence fields, language and slips
+pack3d.js     Interactive fictional packaging models (Three.js)
+assets/       Original EQUA visual identity
+```
+
+## Deployment
+
+The expected static hosting URL is the [GitHub Pages address](https://abheerdhanani.github.io/equa-health/). Changes to a review branch do not update that deployment automatically. Maintainers can publish from Settings → Pages → Deploy from a branch → main / root, then check the deployment status.
+
+## Quality and privacy
+
+- No patient information, prescription or contact form is requested.
+- Search input is handled as text, not interpolated into HTML.
+- Only the selected language preference is stored locally.
+- Three.js is loaded from a third-party CDN; a non-3D evidence card remains available.
+- No made-up licences, test certificates, pharmacy addresses or helpline claims are presented as real.
+- Medical and Hindi copy require qualified professional review before broader use.
+
+## Educational references
+
+- [CDSCO — Indian drug regulatory authority](https://www.cdsco.gov.in/)
+- [FDA — Generic Drug Facts](https://www.fda.gov/drugs/generic-drugs/generic-drug-facts) (US regulatory context, not evidence of Indian product approval).
+
+## Collaboration
+
+We welcome feedback on the prototype and discussions about narrowly scoped student research or engineering work using synthetic or approved non-patient records. Proposed features are not represented as deployed capabilities.
+
+EQUA is independent and does not claim endorsement by any pharmacy, regulator or manufacturer. No output establishes therapeutic equivalence or authorizes a medicine change. Always consult an appropriate healthcare professional.
